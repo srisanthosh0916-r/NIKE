@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKE — Just Do It.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nike-orange: #FF4E1A;
+    --nike-black: #0A0A0A;
+    --nike-white: #F5F5F0;
+    --nike-gray: #1A1A1A;
+    --nike-light: #E8E8E3;
+    --nike-blue: #2B4EFF;
+    --nike-green: #1A7A3A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--nike-black);
+    color: var(--nike-white);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--nike-orange);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,78,26,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+  .cursor.hover { transform: translate(-50%, -50%) scale(2.5); background: var(--nike-orange); }
+  .cursor-ring.hover { transform: translate(-50%, -50%) scale(1.5); border-color: var(--nike-orange); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--nike-white);
+    cursor: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,245,240,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--nike-orange); }
+  .nav-actions { display: flex; gap: 20px; align-items: center; }
+  .nav-cart {
+    background: var(--nike-orange);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: transform 0.2s, background 0.2s;
+    position: relative;
+  }
+  .nav-cart:hover { background: #e03d0d; transform: translateY(-2px); }
+  .cart-count {
+    position: absolute;
+    top: -8px; right: -8px;
+    background: white;
+    color: var(--nike-black);
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    background: var(--nike-black);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 260px);
+    color: rgba(255,78,26,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: bgTextFloat 8s ease-in-out infinite;
+  }
+  @keyframes bgTextFloat {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); }
+    50% { transform: translate(-50%,-48%) scale(1.02); }
+  }
+  .hero-content {
+    padding: 0 48px;
+    z-index: 2;
+    max-width: 60%;
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--nike-orange);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9;
+    color: var(--nike-white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title span { color: var(--nike-orange); }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,245,240,0.6);
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-cta {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--nike-orange);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); background: #e03d0d; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--nike-white);
+    border: 1px solid rgba(245,245,240,0.3);
+    padding: 16px 40px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { transform: translateY(-3px); border-color: var(--nike-orange); color: var(--nike-orange); }
+
+  .hero-shoe {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55%;
+    opacity: 0;
+    animation: shoeReveal 1.2s 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes shoeReveal {
+    from { opacity: 0; transform: translateY(-45%) translateX(80px) rotate(-5deg); }
+    to   { opacity: 1; transform: translateY(-50%) translateX(0) rotate(0deg); }
+  }
+  .hero-shoe img {
+    width: 100%;
+    filter: drop-shadow(0 40px 80px rgba(255,78,26,0.3));
+    animation: shoeFloat 6s ease-in-out infinite 1.8s;
+  }
+  @keyframes shoeFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  .hero-blob {
+    position: absolute;
+    right: 8%;
+    top: 55%;
+    transform: translateY(-50%);
+    width: 420px;
+    height: 420px;
+    background: var(--nike-orange);
+    border-radius: 50%;
+    filter: blur(0px);
+    opacity: 0.12;
+    animation: blobPulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes blobPulse {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.1); }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-line {
+    width: 48px;
+    height: 1px;
+    background: var(--nike-orange);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: white;
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    to { left: 200%; }
+  }
+  .scroll-text {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.5);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--nike-orange);
+    padding: 16px 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: white;
+    padding: 0 40px;
+  }
+  .marquee-dot { color: rgba(255,255,255,0.4); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* CATEGORIES */
+  #categories {
+    padding: 120px 48px;
+    background: var(--nike-white);
+    color: var(--nike-black);
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1;
+    color: var(--nike-black);
+  }
+  .section-link {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--nike-orange);
+    text-decoration: none;
+    border-bottom: 1px solid var(--nike-orange);
+    padding-bottom: 2px;
+    cursor: none;
+    transition: opacity 0.2s;
+  }
+  .section-link:hover { opacity: 0.7; }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .cat-card {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: none;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-card:hover { transform: scale(1.08); }
+  .cat-card.running { background: #FFE5DC; }
+  .cat-card.basketball { background: #DCE4FF; }
+  .cat-card.lifestyle { background: #DCF5E4; }
+  .cat-card.training { background: #EEE0FF; }
+  .cat-dot {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+  }
+  .cat-dot.orange { background: var(--nike-orange); }
+  .cat-dot.blue { background: var(--nike-blue); }
+  .cat-dot.green { background: var(--nike-green); }
+  .cat-dot.purple { background: #8B5CF6; }
+  .cat-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nike-black);
+  }
+
+  /* PRODUCTS */
+  #products {
+    padding: 120px 48px;
+    background: var(--nike-black);
+  }
+  .products-header .section-title { color: var(--nike-white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .product-card {
+    background: var(--nike-gray);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    group: true;
+  }
+  .product-img-wrap {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .product-shoe-img {
+    width: 75%;
+    transition: transform 0.6s cubic-bezier(0.34,1.56,0.64,1), filter 0.4s;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+  }
+  .product-card:hover .product-shoe-img {
+    transform: scale(1.1) rotate(-5deg) translateY(-10px);
+    filter: drop-shadow(0 40px 60px rgba(255,78,26,0.3));
+  }
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .quick-add {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--nike-orange);
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  .product-card:hover .quick-add {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .product-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--nike-orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .product-info {
+    padding: 24px;
+    background: var(--nike-gray);
+  }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--nike-white);
+    margin-bottom: 4px;
+  }
+  .product-type {
+    font-size: 12px;
+    color: rgba(245,245,240,0.4);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--nike-white);
+  }
+  .product-price-old {
+    font-size: 13px;
+    color: rgba(245,245,240,0.3);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+  .product-colors {
+    display: flex;
+    gap: 6px;
+  }
+  .color-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+    cursor: none;
+  }
+  .color-dot:hover { border-color: rgba(255,255,255,0.5); }
+  .color-dot.active { border-color: white; }
+
+  /* PRODUCT DETAIL MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal {
+    background: var(--nike-gray);
+    width: 90%;
+    max-width: 960px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    transform: scale(0.9) translateY(40px);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    scrollbar-width: none;
+  }
+  .modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+  }
+  .modal-img {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    min-height: 400px;
+  }
+  .modal-shoe {
+    width: 100%;
+    filter: drop-shadow(0 30px 60px rgba(255,78,26,0.3));
+    animation: shoeFloat 5s ease-in-out infinite;
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: none;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { background: var(--nike-orange); }
+  .modal-content {
+    padding: 48px 40px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .modal-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--nike-orange);
+    margin-bottom: 12px;
+  }
+  .modal-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--nike-white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .modal-subname {
+    font-size: 13px;
+    color: rgba(245,245,240,0.5);
+    margin-bottom: 20px;
+  }
+  .modal-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .stars { color: var(--nike-orange); font-size: 14px; }
+  .rating-text { font-size: 13px; color: rgba(245,245,240,0.5); }
+  .modal-price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .modal-price { font-size: 32px; font-weight: 700; }
+  .modal-price-old { font-size: 18px; color: rgba(245,245,240,0.3); text-decoration: line-through; }
+  .modal-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.6);
+    margin-bottom: 12px;
+  }
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .size-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--nike-white);
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: none;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .size-btn:hover { border-color: var(--nike-orange); color: var(--nike-orange); }
+  .size-btn.active { background: var(--nike-orange); border-color: var(--nike-orange); }
+  .color-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .modal-color-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: none;
+    border: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .modal-color-dot:hover { transform: scale(1.2); }
+  .modal-color-dot.active { border-color: white; }
+  .modal-add-btn {
+    width: 100%;
+    background: var(--nike-orange);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .modal-add-btn:hover { background: #e03d0d; transform: translateY(-2px); }
+  .modal-add-btn.added { background: #1A7A3A; }
+
+  /* CART DRAWER */
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: 0;
+    width: 420px;
+    height: 100vh;
+    background: var(--nike-gray);
+    z-index: 3000;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid rgba(255,255,255,0.05);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-header {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+  }
+  .cart-close {
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .cart-close:hover { background: var(--nike-orange); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; scrollbar-width: none; }
+  .cart-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    animation: fadeUp 0.3s ease;
+  }
+  .cart-item-img {
+    width: 80px; height: 80px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+  .cart-item-img img { width: 70%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .cart-item-variant { font-size: 11px; color: rgba(245,245,240,0.4); letter-spacing: 1px; }
+  .cart-item-price { font-size: 16px; font-weight: 700; margin-top: 8px; }
+  .cart-item-remove {
+    background: none; border: none; color: rgba(245,245,240,0.3);
+    font-size: 18px; cursor: none; transition: color 0.2s;
+  }
+  .cart-item-remove:hover { color: var(--nike-orange); }
+  .cart-qty-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .qty-btn {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: var(--nike-orange); }
+  .qty-num { font-size: 14px; font-weight: 700; }
+  .cart-footer {
+    padding: 24px 28px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .cart-summary { margin-bottom: 20px; }
+  .cart-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+    color: rgba(245,245,240,0.6);
+  }
+  .cart-row.total {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--nike-white);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 8px;
+    padding-top: 14px;
+  }
+  .cart-row .discount { color: #1A7A3A; }
+  .checkout-btn {
+    width: 100%;
+    background: var(--nike-orange);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .checkout-btn:hover { background: #e03d0d; transform: translateY(-2px); }
+  .cart-promo {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .promo-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    padding: 12px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .promo-input:focus { border-color: var(--nike-orange); }
+  .promo-input::placeholder { color: rgba(245,245,240,0.3); }
+  .promo-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--nike-orange);
+    padding: 12px 20px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .promo-btn:hover { border-color: var(--nike-orange); }
+  .nike-plus-banner {
+    background: var(--nike-black);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  .nplus-text { font-size: 12px; color: rgba(245,245,240,0.6); }
+  .nplus-link { color: var(--nike-orange); font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: none; }
+  .cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 16px;
+    color: rgba(245,245,240,0.3);
+    padding: 40px;
+    text-align: center;
+  }
+  .cart-empty-icon { font-size: 64px; }
+  .cart-empty-text { font-size: 16px; font-weight: 600; }
+  .cart-empty-sub { font-size: 13px; }
+
+  /* FEATURES STRIP */
+  #features {
+    background: #0F0F0F;
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border-top: 1px solid rgba(255,255,255,0.03);
+  }
+  .feature-card {
+    background: var(--nike-gray);
+    padding: 48px 36px;
+    transition: background 0.3s;
+  }
+  .feature-card:hover { background: #222; }
+  .feature-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .feature-desc { font-size: 13px; color: rgba(245,245,240,0.5); line-height: 1.7; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1A7A3A;
+    color: white;
+    padding: 14px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    z-index: 9000;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* FOOTER */
+  footer {
+    background: var(--nike-black);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 80px 48px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .nav-logo { font-size: 40px; display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; color: rgba(245,245,240,0.4); line-height: 1.8; max-width: 280px; }
+  .footer-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.4);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    color: rgba(245,245,240,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    cursor: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--nike-orange); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: rgba(245,245,240,0.3); }
+
+  /* INTERSECTION OBSERVER ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--nike-orange); }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">NIKE</div>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#features">Why Nike</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cart" onclick="toggleCart()">
+      My Bag
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">JUST DO IT</div>
+  <div class="hero-blob"></div>
+  <div class="hero-content">
+    <p class="hero-tag">New Drop 2025</p>
+    <h1 class="hero-title">Just<br><span>Do It.</span></h1>
+    <p class="hero-sub">Air Max 270 React · Premium Running Experience</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+      <button class="btn-secondary" onclick="openModal(0)">View Details</button>
+    </div>
+  </div>
+  <div class="hero-shoe">
+    <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a0a-9b37-b090df8ab864,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/9df64af7-7ff3-4fd4-a99c-5e7f99f54b7e/AIR+MAX+270+REACT.png" alt="Nike Air Max 270">
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll to Explore</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>JUST DO IT <span class="marquee-dot">●</span></span>
+    <span>AIR MAX 270 <span class="marquee-dot">●</span></span>
+    <span>NEW ARRIVALS <span class="marquee-dot">●</span></span>
+    <span>FREE SHIPPING <span class="marquee-dot">●</span></span>
+    <span>REACT INFINITY <span class="marquee-dot">●</span></span>
+    <span>MEMBER DISCOUNT <span class="marquee-dot">●</span></span>
+    <span>JUST DO IT <span class="marquee-dot">●</span></span>
+    <span>AIR MAX 270 <span class="marquee-dot">●</span></span>
+    <span>NEW ARRIVALS <span class="marquee-dot">●</span></span>
+    <span>FREE SHIPPING <span class="marquee-dot">●</span></span>
+    <span>REACT INFINITY <span class="marquee-dot">●</span></span>
+    <span>MEMBER DISCOUNT <span class="marquee-dot">●</span></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header reveal">
+    <h2 class="section-title">Shop By<br>Category</h2>
+    <a href="#" class="section-link">See All →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card running reveal reveal-delay-1">
+      <div class="cat-dot orange"></div>
+      <span class="cat-name">Running</span>
+    </div>
+    <div class="cat-card basketball reveal reveal-delay-2">
+      <div class="cat-dot blue"></div>
+      <span class="cat-name">Basketball</span>
+    </div>
+    <div class="cat-card lifestyle reveal reveal-delay-3">
+      <div class="cat-dot green"></div>
+      <span class="cat-name">Lifestyle</span>
+    </div>
+    <div class="cat-card training reveal reveal-delay-4">
+      <div class="cat-dot purple"></div>
+      <span class="cat-name">Training</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header products-header reveal">
+    <h2 class="section-title" style="color:var(--nike-white)">Featured<br>Products</h2>
+    <a href="#" class="section-link">See All →</a>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="feature-card reveal">
+    <span class="feature-icon">🚚</span>
+    <h3 class="feature-title">Free Shipping</h3>
+    <p class="feature-desc">Free standard shipping on all orders. Express options available. No minimums for Nike Members.</p>
+  </div>
+  <div class="feature-card reveal reveal-delay-2">
+    <span class="feature-icon">↩️</span>
+    <h3 class="feature-title">Easy Returns</h3>
+    <p class="feature-desc">30-day free returns on all regular priced items. No questions asked returns policy.</p>
+  </div>
+  <div class="feature-card reveal reveal-delay-3">
+    <span class="feature-icon">⭐</span>
+    <h3 class="feature-title">Nike Plus</h3>
+    <p class="feature-desc">Join Nike Plus for exclusive member discounts, early access to new drops, and free shipping.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">NIKE</span>
+      <p>Move to zero. Our journey toward a zero carbon, zero waste future. Designed to move you.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Products</p>
+      <ul class="footer-links">
+        <li><a href="#">Air Max</a></li>
+        <li><a href="#">React</a></li>
+        <li><a href="#">Pegasus</a></li>
+        <li><a href="#">Jordan</a></li>
+        <li><a href="#">Blazer</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Sport</p>
+      <ul class="footer-links">
+        <li><a href="#">Running</a></li>
+        <li><a href="#">Basketball</a></li>
+        <li><a href="#">Training</a></li>
+        <li><a href="#">Football</a></li>
+        <li><a href="#">Yoga</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Help</p>
+      <ul class="footer-links">
+        <li><a href="#">Find a Store</a></li>
+        <li><a href="#">Order Status</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Nike Plus</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Nike, Inc. All rights reserved.</span>
+    <span class="footer-copy">Privacy · Terms · Cookie Settings</span>
+  </div>
+</footer>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-img">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img class="modal-shoe" id="modalShoe" src="" alt="">
+    </div>
+    <div class="modal-content">
+      <p class="modal-tag" id="modalTag">Men's Running Shoe</p>
+      <h2 class="modal-name" id="modalName">Nike Air Max 270</h2>
+      <p class="modal-subname" id="modalSubname">Men's Running Shoe</p>
+      <div class="modal-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text" id="modalRating">4.8 (2.4k reviews)</span>
+      </div>
+      <div class="modal-price-row">
+        <span class="modal-price" id="modalPrice">₹12,995</span>
+        <span class="modal-price-old" id="modalPriceOld">₹15,995</span>
+      </div>
+      <p class="modal-label">Select Size</p>
+      <div class="size-grid" id="sizeGrid"></div>
+      <p class="modal-label">Color</p>
+      <div class="color-row" id="colorRow"></div>
+      <button class="modal-add-btn" id="modalAddBtn" onclick="addToCartFromModal()">
+        <span>Add to Bag</span>
+        <span id="modalPriceBtn">· ₹12,995</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2 class="cart-title">My Bag</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="nike-plus-banner">
+      <span class="nplus-text">Join Nike Plus for free shipping<br>and extra 20% off</span>
+      <span class="nplus-link">Join →</span>
+    </div>
+    <div class="cart-promo">
+      <input class="promo-input" type="text" placeholder="Add promo code">
+      <button class="promo-btn">Apply</button>
+    </div>
+    <div class="cart-summary" id="cartSummary"></div>
+    <button class="checkout-btn">Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Added to Bag ✓</div>
+
+<script>
+const products = [
+  {
+    name: "Air Max 270",
+    subname: "Men's Running Shoe",
+    type: "Running",
+    price: 12995,
+    oldPrice: 15995,
+    rating: "4.8 (2.4k reviews)",
+    badge: "Best Seller",
+    image: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a0a-9b37-b090df8ab864,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/9df64af7-7ff3-4fd4-a99c-5e7f99f54b7e/AIR+MAX+270+REACT.png",
+    colors: ["#FF4E1A","#2B4EFF","#0A0A0A","#1A7A3A"],
+    sizes: ["UK 7","UK 8","UK 9","UK 10","UK 11"],
+    defaultSize: "UK 9"
+  },
+  {
+    name: "React Infinity",
+    subname: "Men's Running Shoe",
+    type: "Running",
+    price: 10495,
+    oldPrice: 12995,
+    rating: "4.7 (1.8k reviews)",
+    badge: "New Drop",
+    image: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/i1-665455a5-45de-40fb-945f-c1852b82400d/react-infinity-run-flyknit-3-road-running-shoes-XBdh8p.png",
+    colors: ["#2B4EFF","#0A0A0A","#FF4E1A"],
+    sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10"],
+    defaultSize: "UK 8"
+  },
+  {
+    name: "Air Force 1",
+    subname: "Men's Lifestyle Shoe",
+    type: "Lifestyle",
+    price: 8995,
+    oldPrice: 10995,
+    rating: "4.9 (5.2k reviews)",
+    badge: "Classic",
+    image: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211d-1767-4307-8c5a-0a0d99f98f2c/air-force-1-07-shoes-WrLlWX.png",
+    colors: ["#F5F5F0","#0A0A0A","#FF4E1A","#2B4EFF"],
+    sizes: ["UK 7","UK 8","UK 9","UK 10","UK 11","UK 12"],
+    defaultSize: "UK 9"
+  },
+  {
+    name: "Pegasus 41",
+    subname: "Men's Road Running Shoe",
+    type: "Running",
+    price: 11495,
+    oldPrice: 13995,
+    rating: "4.8 (3.1k reviews)",
+    badge: "Member Pick",
+    image: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/72a55e03-a4c3-4e29-9c56-9e07bdadc3ef/pegasus-41-road-running-shoes-KLrBwh.png",
+    colors: ["#1A7A3A","#FF4E1A","#0A0A0A"],
+    sizes: ["UK 7","UK 8","UK 9","UK 10","UK 11"],
+    defaultSize: "UK 9"
+  },
+  {
+    name: "Blazer Mid '77",
+    subname: "Men's Lifestyle Shoe",
+    type: "Lifestyle",
+    price: 7495,
+    oldPrice: 9495,
+    rating: "4.6 (2.0k reviews)",
+    badge: "Trending",
+    image: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/fb7eda3c-5ac8-4d05-a18f-1c2c5e82e36e/blazer-mid-77-vintage-shoes-CBBpKp.png",
+    colors: ["#F5F5F0","#0A0A0A","#2B4EFF"],
+    sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10","UK 11"],
+    defaultSize: "UK 8"
+  },
+  {
+    name: "ZoomX Vaporfly",
+    subname: "Men's Road Racing Shoe",
+    type: "Running",
+    price: 18995,
+    oldPrice: 22995,
+    rating: "4.9 (1.2k reviews)",
+    badge: "Pro",
+    image: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/de77e0e4-a3a9-4a78-bd68-c1e4fa64cb0e/zoomx-vaporfly-next-2-road-racing-shoes-3gMdmK.png",
+    colors: ["#FF4E1A","#1A7A3A","#2B4EFF"],
+    sizes: ["UK 7","UK 8","UK 9","UK 10","UK 11"],
+    defaultSize: "UK 9"
+  }
+];
+
+let cart = [];
+let currentProduct = null;
+let selectedSize = '';
+let selectedColor = 0;
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = products.map((p, i) => `
+    <div class="product-card reveal reveal-delay-${(i%4)+1}" onclick="openModal(${i})">
+      <div class="product-img-wrap">
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <img class="product-shoe-img" src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x220/111/444?text=${encodeURIComponent(p.name)}'">
+        <div class="product-overlay"></div>
+        <button class="quick-add" onclick="quickAdd(event, ${i})">Quick Add +</button>
+      </div>
+      <div class="product-info">
+        <p class="product-name">${p.name}</p>
+        <p class="product-type">${p.type}</p>
+        <div class="product-footer">
+          <div>
+            <span class="product-price">₹${p.price.toLocaleString()}</span>
+            <span class="product-price-old">₹${p.oldPrice.toLocaleString()}</span>
+          </div>
+          <div class="product-colors">
+            ${p.colors.map((c,j) => `<div class="color-dot ${j===0?'active':''}" style="background:${c}" onclick="event.stopPropagation()"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function quickAdd(e, i) {
+  e.stopPropagation();
+  const p = products[i];
+  addToCart({ ...p, size: p.defaultSize, color: p.colors[0] });
+}
+
+function openModal(index) {
+  currentProduct = products[index];
+  selectedSize = currentProduct.defaultSize;
+  selectedColor = 0;
+  document.getElementById('modalShoe').src = currentProduct.image;
+  document.getElementById('modalName').textContent = currentProduct.name;
+  document.getElementById('modalSubname').textContent = currentProduct.subname;
+  document.getElementById('modalTag').textContent = currentProduct.type;
+  document.getElementById('modalRating').textContent = currentProduct.rating;
+  document.getElementById('modalPrice').textContent = `₹${currentProduct.price.toLocaleString()}`;
+  document.getElementById('modalPriceOld').textContent = `₹${currentProduct.oldPrice.toLocaleString()}`;
+  document.getElementById('modalPriceBtn').textContent = `· ₹${currentProduct.price.toLocaleString()}`;
+  document.getElementById('sizeGrid').innerHTML = currentProduct.sizes.map(s => `
+    <button class="size-btn ${s===currentProduct.defaultSize?'active':''}" onclick="selectSize('${s}', this)">${s}</button>
+  `).join('');
+  document.getElementById('colorRow').innerHTML = currentProduct.colors.map((c,i) => `
+    <div class="modal-color-dot ${i===0?'active':''}" style="background:${c}" onclick="selectColor(${i}, this)"></div>
+  `).join('');
+  const btn = document.getElementById('modalAddBtn');
+  btn.classList.remove('added');
+  btn.querySelector('span').textContent = 'Add to Bag';
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectSize(size, el) {
+  selectedSize = size;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectColor(i, el) {
+  selectedColor = i;
+  document.querySelectorAll('.modal-color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnOverlay(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function addToCartFromModal() {
+  if (!currentProduct || !selectedSize) { return; }
+  addToCart({ ...currentProduct, size: selectedSize, color: currentProduct.colors[selectedColor] });
+  const btn = document.getElementById('modalAddBtn');
+  btn.classList.add('added');
+  btn.querySelector('span').textContent = 'Added! ✓';
+  setTimeout(closeModal, 800);
+}
+
+function addToCart(item) {
+  const existing = cart.find(c => c.name === item.name && c.size === item.size);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...item, qty: 1, id: Date.now() }); }
+  updateCart();
+  showToast(`${item.name} added to bag!`);
+}
+
+function updateCart() {
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛍️</div>
+        <p class="cart-empty-text">Your bag is empty</p>
+        <p class="cart-empty-sub">Add some kicks to get started</p>
+      </div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item" id="item-${item.id}">
+      <div class="cart-item-img">
+        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/60/111/444'">
+      </div>
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-variant">${item.size} · <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${item.color};vertical-align:middle"></span></p>
+        <div class="cart-qty-control">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+        <p class="cart-item-price">₹${(item.price * item.qty).toLocaleString()}</p>
+      </div>
+      <button class="cart-item-remove" onclick="removeItem(${item.id})">✕</button>
+    </div>
+  `).join('');
+
+  const subtotal = cart.reduce((s,i) => s+(i.price*i.qty), 0);
+  const discount = Math.round(subtotal * 0.2);
+  const total = subtotal - discount;
+  document.getElementById('cartSummary').innerHTML = `
+    <div class="cart-row"><span>Subtotal</span><span>₹${subtotal.toLocaleString()}</span></div>
+    <div class="cart-row"><span>Shipping</span><span style="color:#1A7A3A">Free</span></div>
+    <div class="cart-row"><span>Discount (Member)</span><span class="discount">−₹${discount.toLocaleString()}</span></div>
+    <div class="cart-row total"><span>Total</span><span>₹${total.toLocaleString()}</span></div>
+  `;
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCart();
+}
+
+function toggleCart() {
+  const drawer = document.getElementById('cartDrawer');
+  drawer.classList.toggle('open');
+  renderCartItems();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+function animateRing() {
+  rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('button, a, .product-card, .cat-card, .color-dot, .modal-color-dot, .size-btn, .qty-btn, .promo-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// INTERSECTION OBSERVER
+function observeReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+renderProducts();
+observeReveal();
+</script>
+</body>
+</html>
